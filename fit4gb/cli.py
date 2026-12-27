@@ -180,6 +180,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
+    # Windows consoles often default to cp1252, which cannot encode the
+    # check/cross marks in our report cards. Force UTF-8 with replacement
+    # so output never crashes on an old laptop's terminal.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     args = build_parser().parse_args(argv)
     return args.func(args)
 
