@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit4GB Leaderboard — Prove your AI app runs on a 4GB laptop</title>
+<meta name="description" content="Measured peak-RAM results for AI apps against a 4 GB budget. Reference machine: a 13-year-old Fujitsu laptop, Intel i5-3230M, 4 GB RAM, no GPU.">
+<style>
+  :root { --lime:#a3e635; --bg:#0a0a0a; --card:#171717; --line:#262626;
+          --text:#fafafa; --muted:#a1a1aa; --red:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:32px 18px 64px; }
+  h1 { font-size:clamp(2.4rem,7vw,4rem); margin:0; letter-spacing:-.02em; }
+  h1 span { color:var(--lime); }
+  .tag { font-size:clamp(1.05rem,3vw,1.35rem); color:#d4d4d8; margin:.4rem 0 0; }
+  .story { color:var(--muted); max-width:44rem; }
+  .story b { color:var(--text); }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .cmd { background:var(--card); border:1px solid var(--line);
+         border-left:4px solid var(--lime); border-radius:10px;
+         padding:14px 16px; overflow-x:auto; white-space:nowrap; }
+  .cmd code { color:var(--lime); font-size:.95rem; }
+  h2 { margin:2.2rem 0 .6rem; font-size:1.4rem; }
+  .tablewrap { overflow-x:auto; border:1px solid var(--line);
+               border-radius:12px; }
+  table { width:100%; border-collapse:collapse; min-width:640px;
+          background:var(--card); }
+  th, td { text-align:left; padding:12px 14px;
+           border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-size:.8rem; text-transform:uppercase;
+       letter-spacing:.06em; }
+  tr:last-child td { border-bottom:none; }
+  .peak { font-weight:700; color:var(--lime); white-space:nowrap; }
+  .fail .peak { color:var(--red); }
+  .badge { display:inline-block; padding:1px 9px; border-radius:999px;
+           font-size:.78rem; font-weight:700; }
+  .pass { background:#1a2e05; color:var(--lime); }
+  .over { background:#2e0a05; color:var(--red); }
+  .seed { background:#262626; color:var(--muted); }
+  .small { color:var(--muted); font-size:.86rem; }
+  a { color:var(--lime); }
+  footer { margin-top:3rem; color:var(--muted); font-size:.9rem;
+           border-top:1px solid var(--line); padding-top:1.2rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fit<span>4GB</span></h1>
+  <p class="tag">Prove your AI app runs on a 4GB laptop.</p>
+  <p class="story">Fit4GB measures the <b>real peak RAM</b> of your app's
+  whole process tree against a budget — and kills it before it can freeze
+  a small machine. The reference machine is a <b>13-year-old Fujitsu
+  laptop in Bangladesh</b>: Intel i5-3230M @ 2.60 GHz, <b>4 GB RAM</b>,
+  Intel HD Graphics 4000, no GPU. Billions of students and makers have a
+  machine like this. If your app passes here, it runs for them too.</p>
+
+  <div class="cmd"><code>fit4gb check --budget 4GB -- python app.py</code></div>
+
+  <h2>Leaderboard — measured peak RAM</h2>
+  <p class="small">Every entry is a real measured run, labelled with the
+  machine it was measured on. Seed entries below were measured on a Linux
+  build VM; the reference-laptop run is still pending. Submit yours by
+  pull request — see
+  <a href="https://github.com/moinul-dev/fit4gb/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>App</th><th>Peak RAM</th><th>Budget</th><th>Result</th>
+        <th>Machine measured on</th><th>Date</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <h2>Get the badge</h2>
+  <p class="story">Pass the budget, put the proof in your README:</p>
+  <div class="cmd"><code>fit4gb check --budget 4GB --badge fit4gb-badge.svg -- python app.py</code></div>
+
+  <h2>Enforce it in CI</h2>
+  <div class="cmd"><code>- uses: moinul-dev/fit4gb@v1 &nbsp;# with: command + budget</code></div>
+
+  <footer>
+    Built by Moinul Islam, <a href="https://moinulstudio.xyz">Moinul Studio</a>
+    · MIT licence · Honest numbers only: measured, labelled, never invented.
+  </footer>
+</div>
+<script>
+// Embedded copy of data/results.json (single static file, no external
+// requests). Keep both in sync when submitting a result.
+const RESULTS = [
+  {
+    "app": "fit4gb light_demo.py (seed demo)",
+    "command": "python3 examples/light_demo.py",
+    "budget_bytes": 536870912,
+    "peak_bytes": 31506432,
+    "peak_human": "30.0 MB",
+    "status": "pass",
+    "wall_seconds": 0.719,
+    "machine": {"cpu": "AMD EPYC 9D64 (4 cores visible)", "ram": "7.81 GB",
+                "os": "Linux x86_64, Python 3.12.3"},
+    "seed": true, "date": "2026-12-28", "submitted_by": "moinul-dev"
+  },
+  {
+    "app": "fit4gb heavy_demo.py 600 (seed demo, killed over budget)",
+    "command": "python3 examples/heavy_demo.py 600",
+    "budget_bytes": 268435456,
+    "peak_bytes": 272887808,
+    "peak_human": "260 MB",
+    "status": "over_budget",
+    "wall_seconds": 1.192,
+    "machine": {"cpu": "AMD EPYC 9D64 (4 cores visible)", "ram": "7.81 GB",
+                "os": "Linux x86_64, Python 3.12.3"},
+    "seed": true, "date": "2026-12-28", "submitted_by": "moinul-dev"
+  }
+];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmt(n){var u=["B","KB","MB","GB"];var i=0;
+  while(n>=1024&&i<u.length-1){n/=1024;i++;}
+  return (n>=100?n.toFixed(0):n.toFixed(1))+" "+u[i];}
+var rows = RESULTS.slice()
+  .sort(function(a,b){return a.peak_bytes-b.peak_bytes;})
+  .map(function(r){
+    var pass = r.status === "pass";
+    return "<tr"+(pass?"":' class="fail"')+">" +
+      "<td><b>"+esc(r.app)+"</b><br><span class='small mono'>"+esc(r.command)+"</span>" +
+        (r.seed ? " <span class='badge seed'>seed</span>" : "") + "</td>" +
+      "<td class='peak'>"+esc(r.peak_human)+"</td>" +
+      "<td>"+fmt(r.budget_bytes)+"</td>" +
+      "<td><span class='badge "+(pass?"pass":"over")+"'>" +
+        (pass?"PASS ✓":"OVER ✗")+"</span></td>" +
+      "<td class='small'>"+esc(r.machine.cpu)+"<br>"+esc(r.machine.ram)+
+        " · "+esc(r.machine.os)+"</td>" +
+      "<td class='small'>"+esc(r.date)+"</td></tr>";
+  }).join("");
+document.getElementById("rows").innerHTML = rows;
+</script>
+</body>
+</html>

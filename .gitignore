@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+fit4gb-report.json
+fit4gb-badge.svg
+.DS_Store

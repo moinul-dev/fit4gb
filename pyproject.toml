@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fit4gb"
+version = "0.1.0"
+description = "Prove your AI app runs on a 4 GB laptop — RAM-budget checker, GitHub Action, badge and doctor."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Moinul Islam" }]
+keywords = ["ram", "memory", "budget", "ai", "low-end", "benchmark", "ci"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+fit4gb = "fit4gb.cli:main"
+
+[project.urls]
+Homepage = "https://fit4gb.moinulstudio.xyz"
+Repository = "https://github.com/moinul-dev/fit4gb"
+
+[tool.setuptools]
+packages = ["fit4gb"]

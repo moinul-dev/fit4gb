@@ -1,0 +1,95 @@
+name: "Fit4GB RAM Budget Check"
+description: "Prove your AI app runs on a 4 GB laptop: run a command in CI and fail the job if peak RAM exceeds the budget."
+author: "Moinul Islam"
+branding:
+  icon: "cpu"
+  color: "green"
+
+inputs:
+  command:
+    description: "Command to run and measure (run through bash -c)"
+    required: true
+  budget:
+    description: "RAM budget, e.g. 512MB, 2GB, 4GB"
+    required: false
+    default: "4GB"
+  timeout:
+    description: "Kill the command after this many seconds (empty = no timeout)"
+    required: false
+    default: ""
+  python-version:
+    description: "Python version used to run Fit4GB itself"
+    required: false
+    default: "3.12"
+
+outputs:
+  peak-bytes:
+    description: "Measured peak RAM of the command's process tree, in bytes"
+    value: ${{ steps.fit4gb.outputs.peak-bytes }}
+  pass:
+    description: "'true' if peak RAM stayed within the budget"
+    value: ${{ steps.fit4gb.outputs.pass }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python for Fit4GB
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Fit4GB check
+      id: fit4gb
+      shell: bash
+      env:
+        FIT4GB_COMMAND: ${{ inputs.command }}
+        FIT4GB_BUDGET: ${{ inputs.budget }}
+        FIT4GB_TIMEOUT: ${{ inputs.timeout }}
+        FIT4GB_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set +e
+        REPORT="${RUNNER_TEMP}/fit4gb-report.json"
+        TIMEOUT_ARGS=()
+        if [ -n "$FIT4GB_TIMEOUT" ]; then
+          TIMEOUT_ARGS=(--timeout "$FIT4GB_TIMEOUT")
+        fi
+        PYTHONPATH="$FIT4GB_ACTION_PATH" python -m fit4gb check \
+          --budget "$FIT4GB_BUDGET" "${TIMEOUT_ARGS[@]}" \
+          --json "$REPORT" -- bash -c "$FIT4GB_COMMAND"
+        CODE=$?
+        set -e
+        python - "$REPORT" "$CODE" <<'PYEOF'
+        import json, os, sys
+        report_path, code = sys.argv[1], int(sys.argv[2])
+        try:
+            with open(report_path) as fh:
+                r = json.load(fh)
+        except Exception:
+            r = {"peak_bytes": 0, "peak_human": "unknown",
+                 "budget_human": "unknown", "headroom_percent": 0,
+                 "wall_seconds": 0, "status": "command_failed"}
+        passed = r["status"] == "pass"
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"peak-bytes={r['peak_bytes']}\n")
+            fh.write(f"pass={'true' if passed else 'false'}\n")
+        verdict = "PASS ✓" if passed else "FAIL ✗"
+        summary = [
+            "## Fit4GB RAM budget check",
+            "",
+            "| Result | Peak RAM | Budget | Headroom | Time |",
+            "|---|---|---|---|---|",
+            f"| {verdict} ({r['status']}) | {r['peak_human']} | "
+            f"{r['budget_human']} | {r['headroom_percent']}% | "
+            f"{r['wall_seconds']}s |",
+            "",
+            "Measured as peak RSS of the whole process tree. "
+            "Prove it runs on a 4 GB laptop: "
+            "https://github.com/moinul-dev/fit4gb",
+            "",
+        ]
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+            fh.write("\n".join(summary))
+        PYEOF
+        # 0 = pass, 1 = over budget, 2 = command failed/timed out.
+        # Any non-zero fails the job.
+        exit $CODE
