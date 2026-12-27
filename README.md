@@ -173,7 +173,8 @@ never inventing a measurement.
   shared library pages. Fit4GB errs on the strict side.
 - **Windows:** the measurement path (ctypes/psapi, or psutil if present)
   is implemented but **not yet tested on the reference Fujitsu laptop**.
-  Linux is the tested path in v0.1.0; CI also runs the suite on Windows.
+  The full test suite and self-check demo pass on GitHub's
+  windows-latest runners in CI; the Fujitsu run is still pending.
 - **RAM only:** Fit4GB measures memory, not CPU, disk, or battery. An app
   can fit in 4 GB and still be slow on a 3rd-gen i5 — measure that too.
 - A pass means the measured run fit the budget. Different inputs (longer
