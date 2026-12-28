@@ -1,1 +1,78 @@
-{"description":"Fit4GB leaderboard results. Every entry is a real measured run; seed entries were measured on the build VM named in each entry, not on the reference Fujitsu laptop (that test is pending).","entries":[{"app":"fit4gb light_demo.py (seed demo)","budget_bytes":536870912,"command":"python3 examples/light_demo.py","date":"2026-12-28","machine":{"cpu":"AMD EPYC 9D64 (4 cores visible)","os":"Linux x86_64, Python 3.12.3","ram":"7.81 GB"},"notes":"Seed/demo entry measured on a Linux build VM. Reference-laptop (4 GB Fujitsu) run pending.","peak_bytes":31506432,"peak_human":"30.0 MB","seed":true,"status":"pass","submitted_by":"moinul-dev","wall_seconds":0.719},{"app":"fit4gb heavy_demo.py 600 (seed demo, killed over budget)","budget_bytes":268435456,"command":"python3 examples/heavy_demo.py 600","date":"2026-12-28","machine":{"cpu":"AMD EPYC 9D64 (4 cores visible)","os":"Linux x86_64, Python 3.12.3","ram":"7.81 GB"},"notes":"Seed/demo entry: allocating 600 MB against a 256 MB budget; Fit4GB killed the process tree at 260 MB peak to protect the machine. Measured on a Linux build VM.","peak_bytes":272887808,"peak_human":"260 MB","seed":true,"status":"over_budget","submitted_by":"moinul-dev","wall_seconds":1.192}],"schema_version":1}
+{
+  "description": "Fit4GB leaderboard results. Every entry is a real measured run, labelled with the machine it was measured on. Reference-laptop entries were measured 2026-12-28 on the 4 GB Fujitsu (Intel i5-3230M, 3.86 GB usable RAM, Windows 10); seed entries were measured on the Linux build VM named in each entry.",
+  "entries": [
+    {
+      "app": "fit4gb light_demo.py (reference laptop)",
+      "budget_bytes": 536870912,
+      "command": "python -m fit4gb check --budget 512MB -- python examples/light_demo.py",
+      "date": "2026-12-28",
+      "machine": {
+        "cpu": "Intel Core i5-3230M @ 2.60 GHz (reference Fujitsu laptop)",
+        "ram": "3.86 GB usable (4 GB)",
+        "os": "Windows 10 (19045), Python 3.12.10"
+      },
+      "notes": "Measured on the reference Fujitsu laptop, 2026-12-28. Peak is as displayed by Fit4GB on that machine (rounded); peak_bytes is derived from the displayed value. Headroom 94.3%.",
+      "peak_bytes": 30408704,
+      "peak_human": "29.0 MB",
+      "seed": false,
+      "status": "pass",
+      "submitted_by": "moinul-dev",
+      "wall_seconds": 0.86
+    },
+    {
+      "app": "fit4gb heavy_demo.py 600 (reference laptop, killed over budget)",
+      "budget_bytes": 268435456,
+      "command": "python -m fit4gb check --budget 256MB -- python examples/heavy_demo.py 600",
+      "date": "2026-12-28",
+      "machine": {
+        "cpu": "Intel Core i5-3230M @ 2.60 GHz (reference Fujitsu laptop)",
+        "ram": "3.86 GB usable (4 GB)",
+        "os": "Windows 10 (19045), Python 3.12.10"
+      },
+      "notes": "Measured on the reference Fujitsu laptop, 2026-12-28. Peak is as displayed by Fit4GB on that machine (rounded); peak_bytes is derived from the displayed value. Allocating 600 MB against a 256 MB budget; Fit4GB killed the process tree at 269 MB peak to protect the machine. Headroom -5.1%.",
+      "peak_bytes": 282066944,
+      "peak_human": "269 MB",
+      "seed": false,
+      "status": "over_budget",
+      "submitted_by": "moinul-dev",
+      "wall_seconds": 1.62
+    },
+    {
+      "app": "fit4gb light_demo.py (seed demo)",
+      "budget_bytes": 536870912,
+      "command": "python3 examples/light_demo.py",
+      "date": "2026-12-28",
+      "machine": {
+        "cpu": "AMD EPYC 9D64 (4 cores visible)",
+        "os": "Linux x86_64, Python 3.12.3",
+        "ram": "7.81 GB"
+      },
+      "notes": "Seed/demo entry measured on a Linux build VM.",
+      "peak_bytes": 31506432,
+      "peak_human": "30.0 MB",
+      "seed": true,
+      "status": "pass",
+      "submitted_by": "moinul-dev",
+      "wall_seconds": 0.719
+    },
+    {
+      "app": "fit4gb heavy_demo.py 600 (seed demo, killed over budget)",
+      "budget_bytes": 268435456,
+      "command": "python3 examples/heavy_demo.py 600",
+      "date": "2026-12-28",
+      "machine": {
+        "cpu": "AMD EPYC 9D64 (4 cores visible)",
+        "os": "Linux x86_64, Python 3.12.3",
+        "ram": "7.81 GB"
+      },
+      "notes": "Seed/demo entry: allocating 600 MB against a 256 MB budget; Fit4GB killed the process tree at 260 MB peak to protect the machine. Measured on a Linux build VM.",
+      "peak_bytes": 272887808,
+      "peak_human": "260 MB",
+      "seed": true,
+      "status": "over_budget",
+      "submitted_by": "moinul-dev",
+      "wall_seconds": 1.192
+    }
+  ],
+  "schema_version": 1
+}

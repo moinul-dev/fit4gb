@@ -36,10 +36,12 @@ to death on hardware like ours. Fit4GB exists so developers can prove —
 in CI, with a number — that their app respects a 4 GB budget, and so
 users on old laptops can trust the badge before they download.
 
-> Honest status: v0.1.0 numbers below were measured on a Linux build VM
-> (AMD EPYC, 7.81 GB RAM, Python 3.12.3), labelled as such. The run on
-> the reference Fujitsu laptop itself is still pending — when it happens,
-> its numbers will be added here, labelled with that machine.
+> Honest status: the reference-laptop run is done — measured on the
+> Fujitsu itself on 2026-12-28 (Windows 10, Python 3.12.10): light demo
+> **PASS, peak 29.0 MB** of a 512 MB budget; heavy demo **killed at
+> 269 MB** over a 256 MB budget. Earlier seed numbers were measured on a
+> Linux build VM (AMD EPYC, 7.81 GB RAM, Python 3.12.3) and are labelled
+> as such wherever they appear.
 
 ## 30-second quickstart
 
@@ -57,26 +59,30 @@ python -m fit4gb check --budget 512MB -- python examples/light_demo.py   # passe
 python -m fit4gb check --budget 256MB -- python examples/heavy_demo.py 600  # killed over budget
 ```
 
-Real output from the light demo (measured on the Linux build VM above):
+Real output from the light demo, measured on the reference Fujitsu
+laptop itself (2026-12-28):
 
 ```
 +--------------------------------------------------+
-| Fit4GB check: PASS ✓                             |
+| Fit4GB check: PASS                               |
 +--------------------------------------------------+
-  Command : python3 examples/light_demo.py
-  Peak RAM: 30.0 MB of 512 MB budget  [##----------------------------]
-  Headroom: 94.1%   Time: 0.72s   Result: within budget
+  Command : python examples/light_demo.py
+  Peak RAM: 29.0 MB of 512 MB budget  [##----------------------------]
+  Headroom: 94.3%   Time: 0.86s   Result: within budget
 ```
 
-And the heavy demo allocating 600 MB against a 256 MB budget — Fit4GB
-kills the process tree the moment it crosses the budget, so a small
-machine never freezes:
+And the heavy demo allocating 600 MB against a 256 MB budget, same
+laptop, same day — Fit4GB kills the process tree the moment it crosses
+the budget, so a small machine never freezes:
 
 ```
-| Fit4GB check: FAIL ✗                             |
-  Peak RAM: 260 MB of 256 MB budget  [##############################]
-  Headroom: -1.7%   Time: 1.19s   Result: over budget (killed to protect the machine)
+| Fit4GB check: FAIL                               |
+  Peak RAM: 269 MB of 256 MB budget  [##############################]
+  Headroom: -5.1%   Time: 1.62s   Result: over budget (killed to protect the machine)
 ```
+
+(The earlier seed runs on the Linux build VM measured 30.0 MB / 260 MB
+for the same demos — both sets are in the leaderboard, labelled.)
 
 ## Commands
 
@@ -151,8 +157,9 @@ summary, so RAM creep is caught in the PR that introduces it.
 
 Measured results live at **https://fit4gb.moinulstudio.xyz** and in
 [`data/results.json`](data/results.json). Every entry is a real measured
-run labelled with the machine it was measured on. Seed entries (the two
-demos above, measured on the Linux build VM) are marked `seed`.
+run labelled with the machine it was measured on. The two demo entries
+measured on the reference Fujitsu (2026-12-28) sit alongside the earlier
+seed entries from the Linux build VM, which are marked `seed`.
 
 Submit your app's result by pull request — see
 [CONTRIBUTING.md](CONTRIBUTING.md). Results measured on genuinely old,
@@ -172,9 +179,12 @@ never inventing a measurement.
 - **Shared pages:** RSS summed over a process tree can double-count
   shared library pages. Fit4GB errs on the strict side.
 - **Windows:** the measurement path (ctypes/psapi, or psutil if present)
-  is implemented but **not yet tested on the reference Fujitsu laptop**.
-  The full test suite and self-check demo pass on GitHub's
-  windows-latest runners in CI; the Fujitsu run is still pending.
+  was tested on the reference Fujitsu laptop on 2026-12-28. That first
+  run found a real bug — a struct field type corrupted the parent-PID
+  map, so the light demo read 32 KB instead of ~29 MB — fixed the same
+  day, after which the laptop measured 29.0 MB (pass) and 269 MB
+  (killed over budget). The full test suite and self-check demo also
+  pass on GitHub's windows-latest runners in CI.
 - **RAM only:** Fit4GB measures memory, not CPU, disk, or battery. An app
   can fit in 4 GB and still be slow on a 3rd-gen i5 — measure that too.
 - A pass means the measured run fit the budget. Different inputs (longer
@@ -182,8 +192,8 @@ never inventing a measurement.
 
 ## Roadmap
 
-- [ ] Reference-laptop (Fujitsu 4 GB) measured results in the leaderboard
-- [ ] Windows measurement verified on real low-RAM hardware
+- [x] Reference-laptop (Fujitsu 4 GB) measured results in the leaderboard
+- [x] Windows measurement verified on real low-RAM hardware
 - [ ] `pip install fit4gb` on PyPI
 - [ ] Per-process breakdown in the report (who ate the RAM?)
 - [ ] Budget presets: `student-laptop` (4 GB), `old-phone` (2 GB),
