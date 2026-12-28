@@ -134,7 +134,11 @@ def _windows_tree_rss(root_pid: int) -> int:
                 ("dwSize", wintypes.DWORD),
                 ("cntUsage", wintypes.DWORD),
                 ("th32ProcessID", wintypes.DWORD),
-                ("th32DefaultHeapID", ctypes.POINTER(ctypes.c_ulong)),
+                # ULONG_PTR: pointer-sized. c_ulong is 32-bit on Windows
+                # and would shift every field after it, corrupting the
+                # parent-PID map (found on the reference Fujitsu, where
+                # a light demo measured 32 KB instead of ~30 MB).
+                ("th32DefaultHeapID", ctypes.c_size_t),
                 ("th32ModuleID", wintypes.DWORD),
                 ("cntThreads", wintypes.DWORD),
                 ("th32ParentProcessID", wintypes.DWORD),
@@ -199,7 +203,12 @@ def _windows_tree_rss(root_pid: int) -> int:
                 counters.cb = ctypes.sizeof(PROCESS_MEMORY_COUNTERS_EX)
                 if psapi.GetProcessMemoryInfo(
                         handle, ctypes.byref(counters), counters.cb):
-                    total += int(counters.WorkingSetSize)
+                    # PeakWorkingSetSize is the process's lifetime peak:
+                    # it catches spikes between polls and survives the
+                    # working set being trimmed. Summing per-process
+                    # peaks errs strict, like the shared-pages note.
+                    total += max(int(counters.WorkingSetSize),
+                                 int(counters.PeakWorkingSetSize))
             finally:
                 kernel32.CloseHandle(handle)
         return total
@@ -426,6 +435,18 @@ def cpu_name() -> str:
                 for line in fh:
                     if line.startswith("model name"):
                         return line.split(":", 1)[1].strip()
+        except Exception:
+            pass
+    if sys.platform == "win32":
+        try:
+            import winreg
+
+            with winreg.OpenKey(
+                    winreg.HKEY_LOCAL_MACHINE,
+                    r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+                name, _ = winreg.QueryValueEx(key, "ProcessorNameString")
+                if name and name.strip():
+                    return name.strip()
         except Exception:
             pass
     return (os.environ.get("PROCESSOR_IDENTIFIER")

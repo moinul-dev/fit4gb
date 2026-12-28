@@ -13,7 +13,9 @@ from .doctor import format_report, scan
 
 def _report_card(result) -> str:
     passed = result.status == "pass"
-    verdict = "PASS ✓" if passed else "FAIL ✗"
+    # ASCII only: check/cross marks render as tofu boxes in
+    # older Windows PowerShell fonts (seen on the reference laptop).
+    verdict = "PASS" if passed else "FAIL"
     if result.status == "over_budget":
         reason = "over budget" + (" (killed to protect the machine)"
                                   if result.killed_for_budget else "")
@@ -121,7 +123,7 @@ def cmd_info(args) -> int:
     print("")
     print("  Which budgets make sense here?")
     for b in info["budgets"]:
-        mark = "✓" if b["fits_this_machine"] else "✗"
+        mark = "[ok]" if b["fits_this_machine"] else "[--]"
         print(f"    {mark} {b['budget']:>6}  {b['note']}")
     print("")
     print("  Reference machine for Fit4GB: a 13-year-old Fujitsu laptop,")
