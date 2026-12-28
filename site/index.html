@@ -45,6 +45,20 @@
   a { color:var(--lime); }
   footer { margin-top:3rem; color:var(--muted); font-size:.9rem;
            border-top:1px solid var(--line); padding-top:1.2rem; }
+  /* mobile-view-fix-batch1 */
+  @media (max-width:640px){
+    .wrap{padding:26px 16px 48px}
+    .cmd{white-space:normal;overflow-wrap:anywhere;padding:12px 14px}
+    .cmd code{font-size:.85rem}
+    .tablewrap{overflow-x:visible}
+    table{min-width:0}
+    thead{display:none}
+    tbody tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+    tbody tr:last-child{border-bottom:none}
+    td{display:block;border-bottom:none;padding:3px 14px;overflow-wrap:anywhere}
+    td.peak{font-size:1.15rem}
+    footer a{display:inline-block;padding:6px 0}
+  }
 </style>
 </head>
 <body>
