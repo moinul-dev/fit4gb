@@ -3,66 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark"}}catch(e){}})();</script>
+
 <title>Fit4GB Leaderboard — Prove your AI app runs on a 4GB laptop</title>
 <meta name="description" content="Measured peak-RAM results for AI apps against a 4 GB budget. Reference machine: a 13-year-old Fujitsu laptop, Intel i5-3230M, 4 GB RAM, no GPU.">
+<link rel="canonical" href="https://fit4gb.moinulstudio.xyz/">
+<meta property="og:title" content="Fit4GB Leaderboard — Prove your AI app runs on a 4GB laptop">
+<meta property="og:description" content="Measured peak-RAM results for AI apps against a 4 GB budget, on a 13-year-old Fujitsu laptop with no GPU.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fit4gb.moinulstudio.xyz/">
 <style>
-  :root { --lime:#a3e635; --bg:#0a0a0a; --card:#171717; --line:#262626;
-          --text:#fafafa; --muted:#a1a1aa; --red:#f87171; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-         line-height:1.55; }
-  .wrap { max-width:960px; margin:0 auto; padding:32px 18px 64px; }
-  h1 { font-size:clamp(2.4rem,7vw,4rem); margin:0; letter-spacing:-.02em; }
-  h1 span { color:var(--lime); }
-  .tag { font-size:clamp(1.05rem,3vw,1.35rem); color:#d4d4d8; margin:.4rem 0 0; }
-  .story { color:var(--muted); max-width:44rem; }
-  .story b { color:var(--text); }
-  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-  .cmd { background:var(--card); border:1px solid var(--line);
-         border-left:4px solid var(--lime); border-radius:10px;
-         padding:14px 16px; overflow-x:auto; white-space:nowrap; }
-  .cmd code { color:var(--lime); font-size:.95rem; }
-  h2 { margin:2.2rem 0 .6rem; font-size:1.4rem; }
-  .tablewrap { overflow-x:auto; border:1px solid var(--line);
-               border-radius:12px; }
-  table { width:100%; border-collapse:collapse; min-width:640px;
-          background:var(--card); }
-  th, td { text-align:left; padding:12px 14px;
-           border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-size:.8rem; text-transform:uppercase;
-       letter-spacing:.06em; }
-  tr:last-child td { border-bottom:none; }
-  .peak { font-weight:700; color:var(--lime); white-space:nowrap; }
-  .fail .peak { color:var(--red); }
-  .badge { display:inline-block; padding:1px 9px; border-radius:999px;
-           font-size:.78rem; font-weight:700; }
-  .pass { background:#1a2e05; color:var(--lime); }
-  .over { background:#2e0a05; color:var(--red); }
-  .seed { background:#262626; color:var(--muted); }
-  .ref { background:#1a2e05; color:var(--lime); }
-  .small { color:var(--muted); font-size:.86rem; }
-  a { color:var(--lime); }
-  footer { margin-top:3rem; color:var(--muted); font-size:.9rem;
-           border-top:1px solid var(--line); padding-top:1.2rem; }
-  /* mobile-view-fix-batch1 */
-  @media (max-width:640px){
-    .wrap{padding:26px 16px 48px}
-    .cmd{white-space:normal;overflow-wrap:anywhere;padding:12px 14px}
-    .cmd code{font-size:.85rem}
-    .tablewrap{overflow-x:visible}
-    table{min-width:0}
-    thead{display:none}
-    tbody tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
-    tbody tr:last-child{border-bottom:none}
-    td{display:block;border-bottom:none;padding:3px 14px;overflow-wrap:anywhere}
-    td.peak{font-size:1.15rem}
-    footer a{display:inline-block;padding:6px 0}
-  }
+:root{--paper:#f7f5ef;--ink:#191713;--rule:#191713;--faint:#d9d4c7;--red:#b3261e;--green:#1e6b34;--muted:#5c574d;--body:#33302a;--specbg:#efece2;--tablebg:#fffdf7;--zebra:#f1eee3;--cmdbg:#191713;--cmdink:#f7f5ef;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+.sheet{max-width:1060px;margin:0 auto;padding:0 20px 56px;border-left:1px solid var(--faint);border-right:1px solid var(--faint)}
+.docline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;padding:14px 0 10px;border-bottom:4px solid var(--rule)}
+.mast{display:grid;grid-template-columns:1.25fr .75fr;gap:0;border-bottom:1px solid var(--rule)}
+.mast-l{padding:30px 28px 26px 0;border-right:1px solid var(--rule)}
+h1{font-size:clamp(56px,10vw,104px);line-height:.9;margin:0;letter-spacing:-.04em;font-weight:900}
+h1 span{color:var(--red)}
+.tag{font-size:clamp(19px,3vw,26px);font-weight:700;margin:14px 0 0}
+.story{color:var(--body);max-width:38rem;margin:14px 0 0}
+.spec{padding:0}
+.spec h2{font-family:var(--mono);font-size:11px;letter-spacing:.16em;margin:0;padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--specbg)}
+.spec dl{margin:0}
+.spec .row{display:grid;grid-template-columns:92px 1fr;border-bottom:1px solid var(--faint)}
+.spec .row:last-child{border-bottom:none}
+.spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding:10px 12px 10px 16px}
+.spec dd{margin:0;font-weight:700;padding:10px 16px 10px 0;font-size:15px}
+.cmd{font-family:var(--mono);background:var(--cmdbg);color:var(--cmdink);padding:16px 18px;margin:26px 0 0;overflow-x:auto;white-space:nowrap;font-size:15px}
+.cmd::before{content:"$ ";color:#e8b13a}
+h2.sec{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:44px 0 6px}
+h2.sec small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--red);display:block;margin-bottom:6px}
+.small{color:var(--muted);font-size:14px;max-width:52rem}
+.tablewrap{overflow-x:auto;border:2px solid var(--rule);margin-top:16px;background:var(--tablebg)}
+table{width:100%;border-collapse:collapse;min-width:680px;font-size:14px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-align:left;background:var(--cmdbg);color:var(--cmdink);padding:11px 14px}
+td:nth-child(3),td:nth-child(6){white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--faint);vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:last-child td{border-bottom:none}
+.peak{font-family:var(--mono);font-weight:700;font-size:19px;white-space:nowrap}
+.bar{height:5px;background:var(--faint);margin-top:7px;min-width:90px}
+.bar i{display:block;height:100%;background:var(--green)}
+.fail .bar i{background:var(--red)}
+.fail .peak{color:var(--red)}
+.verdict{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;border:2px solid var(--green);color:var(--green);padding:2px 8px;transform:rotate(-2deg)}
+.verdict.over{border-color:var(--red);color:var(--red);transform:rotate(2deg)}
+.mark{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--faint);padding:1px 6px;white-space:nowrap}
+.mono{font-family:var(--mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--rule);margin-top:44px}
+.duo>div{padding:22px}
+.duo>div:first-child{border-right:1px solid var(--rule)}
+.duo h2{margin:0 0 8px;font-size:23px}
+.duo .cmd{margin-top:14px;font-size:13px}
+a{color:var(--red)}
+footer{margin-top:44px;border-top:4px solid var(--rule);padding-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:700px){
+ .sheet{padding:0 14px 44px;border:none}
+ .mast{grid-template-columns:1fr}
+ .mast-l{border-right:none;padding-right:0}
+ .spec{border-top:1px solid var(--rule)}
+ .duo{grid-template-columns:1fr}
+ .duo>div:first-child{border-right:none;border-bottom:1px solid var(--rule)}
+ .cmd{white-space:normal;overflow-wrap:anywhere}
+ .tablewrap{overflow-x:visible}
+ table{min-width:0}thead{display:none}
+ tbody tr{display:block;padding:8px 0;border-bottom:1px solid var(--faint)}
+ td{display:block;border-bottom:none;padding:3px 14px}
+ footer a{display:inline-block;padding:6px 0}
+}
+
+.theme-toggle{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.14em;font-weight:700;background:transparent;color:inherit;border:2px solid currentColor;padding:5px 12px;cursor:pointer}
+.theme-toggle:hover{opacity:.75}
+:root[data-theme="dark"]{--paper:#1b1915;--ink:#f0eadc;--rule:#f0eadc;--faint:#3d382e;--red:#ff8a76;--green:#8fd49b;--muted:#c2bba8;--body:#e3dcc9;--specbg:#262219;--tablebg:#211e18;--zebra:#28241c;--cmdbg:#000000;--cmdink:#f0eadc}
+:root[data-theme="dark"] .cmd::before{color:#e8b13a}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="sheet">
+  <div class="docline"><span>DATASHEET · RAM-04</span><span>REFERENCE MACHINE: FUJITSU, BANGLADESH</span><span>REV. 2026-12-28</span><button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">DARK</button></div>
+  <div class="mast"><div class="mast-l">
   <h1>Fit<span>4GB</span></h1>
   <p class="tag">Prove your AI app runs on a 4GB laptop.</p>
   <p class="story">Fit4GB measures the <b>real peak RAM</b> of your app's
@@ -71,10 +92,21 @@
   laptop in Bangladesh</b>: Intel i5-3230M @ 2.60 GHz, <b>4 GB RAM</b>,
   Intel HD Graphics 4000, no GPU. Billions of students and makers have a
   machine like this. If your app passes here, it runs for them too.</p>
+  </div>
+  <aside class="spec" aria-label="Reference machine specification">
+    <h2>REFERENCE MACHINE — SPEC</h2>
+    <dl>
+      <div class="row"><dt>CPU</dt><dd>Intel i5-3230M @ 2.60 GHz</dd></div>
+      <div class="row"><dt>RAM</dt><dd>4 GB (3.86 GB usable)</dd></div>
+      <div class="row"><dt>GRAPHICS</dt><dd>Intel HD Graphics 4000</dd></div>
+      <div class="row"><dt>GPU</dt><dd>None</dd></div>
+      <div class="row"><dt>AGE</dt><dd>13 years</dd></div>
+    </dl>
+  </aside></div>
 
   <div class="cmd"><code>fit4gb check --budget 4GB -- python app.py</code></div>
 
-  <h2>Leaderboard — measured peak RAM</h2>
+  <h2 class="sec"><small>TABLE 01 · MEASURED RUNS</small>Leaderboard — measured peak RAM</h2>
   <p class="small">Every entry is a real measured run, labelled with the
   machine it was measured on. The reference-laptop entries were measured
   on 2026-12-28 on the Fujitsu itself (light demo: <b>29.0 MB</b> peak,
@@ -91,12 +123,14 @@
     </table>
   </div>
 
+  <div class="duo"><div>
   <h2>Get the badge</h2>
   <p class="story">Pass the budget, put the proof in your README:</p>
   <div class="cmd"><code>fit4gb check --budget 4GB --badge fit4gb-badge.svg -- python app.py</code></div>
-
+  </div><div>
   <h2>Enforce it in CI</h2>
   <div class="cmd"><code>- uses: moinul-dev/fit4gb@v1 &nbsp;# with: command + budget</code></div>
+  </div></div>
 
   <footer>
     Built by Moinul Islam, <a href="https://moinulstudio.xyz">Moinul Studio</a>
@@ -171,11 +205,11 @@ var rows = RESULTS.slice()
     var pass = r.status === "pass";
     return "<tr"+(pass?"":' class="fail"')+">" +
       "<td><b>"+esc(r.app)+"</b><br><span class='small mono'>"+esc(r.command)+"</span>" +
-        (r.seed ? " <span class='badge seed'>seed</span>" : "") +
-        (r.reference ? " <span class='badge ref'>reference laptop</span>" : "") + "</td>" +
-      "<td class='peak'>"+esc(r.peak_human)+"</td>" +
+        (r.seed ? " <span class='mark'>seed</span>" : "") +
+        (r.reference ? " <span class='mark'>reference laptop</span>" : "") + "</td>" +
+      "<td class='peak'>"+esc(r.peak_human)+"<div class='bar'><i style='width:"+Math.min(100,Math.round(r.peak_bytes/r.budget_bytes*100))+"%'></i></div></td>" +
       "<td>"+fmt(r.budget_bytes)+"</td>" +
-      "<td><span class='badge "+(pass?"pass":"over")+"'>" +
+      "<td><span class='verdict"+(pass?"":" over")+"'>" +
         (pass?"PASS ✓":"OVER ✗")+"</span></td>" +
       "<td class='small'>"+esc(r.machine.cpu)+"<br>"+esc(r.machine.ram)+
         " · "+esc(r.machine.os)+"</td>" +
@@ -183,5 +217,6 @@ var rows = RESULTS.slice()
   }).join("");
 document.getElementById("rows").innerHTML = rows;
 </script>
+<script>(function(){var b=document.getElementById("themeToggle");function label(){b.textContent=document.documentElement.dataset.theme==="dark"?"LIGHT":"DARK"}label();b.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("theme",next)}catch(e){}label()})})();</script>
 </body>
 </html>
